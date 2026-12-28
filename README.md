@@ -43,7 +43,7 @@ Temple of Numbers is a **single-page, no-build** educational website that teache
 - **Egyptian Multiplication Trainer** — build the doubling table, tap the rows that sum to the multiplier, and read off the answer; tracks solved count and streak
 - **15 practice problems** (3 per lesson) with instant feedback and "☥ Show me how →" step-by-step solutions
 - **Saved progress** — your practice answers and the nav-tab badge (lit once every problem in a lesson is answered) are saved in `localStorage`; a "↺ Reset these problems" button under each lesson's practice lets you try again
-- **Grand Quiz** — 15-question final challenge (3 per lesson, answer order shuffled each time) with an Egyptian rank title at the end
+- **Grand Quiz** — 15-question final challenge (3 per lesson, drawn from 40 question types, most with fresh numbers) and an Egyptian rank title at the end; a retake never repeats a question type from the trial before
 - **Shareable lesson links** — every lesson has its own URL (e.g. [`#geometry`](https://highviewone.github.io/EgyptianMath/#geometry)), so teachers can link straight to it and the browser's Back button moves between lessons
 - **Tested in Chrome and Safari's engine (WebKit)**, including iPhone-size screens
 - **Phone-friendly** — one swipeable row of lesson tabs, and canvases drawn at full screen resolution so the starfield and Pyramid Builder stay sharp

@@ -2045,7 +2045,7 @@
     <div class="sec-header">
         <span class="sec-icon">⊕</span>
         <h2 class="sec-title">The Grand Trial of Thoth</h2>
-        <p class="sec-sub">Prove Your Wisdom — 15 Questions Across All Five Sacred Lessons</p>
+        <p class="sec-sub">Prove Your Wisdom — 15 Questions Across All Five Sacred Lessons, New Ones Each Time</p>
     </div>
 
     <div class="quiz-wrap">
@@ -2248,94 +2248,328 @@ function showSolution(probId) {
 }
 
 /* ============================================================ QUIZ DATA */
-const QQ = [
-    { cat:'NUMBERS',
-      q:'A scribe carves <span style="font-size:1.6rem;color:var(--bright-gold);">𓍢𓍢 𓎆𓎆𓎆 𓏤</span>. What number is it?',
-      opts:['321','231','2,031','6'],
-      ans:1,
-      exp:'Two coiled ropes (2 × 100) + three heel bones (3 × 10) + one stroke (1) = 231.' },
-    { cat:'NUMBERS',
-      q:'Which number does the lotus flower <span style="font-size:1.6rem;color:var(--bright-gold);">𓆼</span> stand for?',
-      opts:['10','100','1,000','10,000'],
-      ans:2,
-      exp:'The lotus flower stands for 1,000. The heel bone is 10, the coiled rope is 100, and the bent finger is 10,000.' },
-    { cat:'NUMBERS',
-      q:'How many symbols does a scribe carve to write <strong>909</strong>?',
-      opts:['2','18','11','27'],
-      ans:1,
-      exp:'Nine coiled ropes (900) + nine strokes (9) = 18 symbols. There are no tens, so the scribe simply leaves them out — no zero needed!' },
-    { cat:'FRACTIONS',
-      q:'In the legend, the Eye of Horus was split into six unit fractions. Which piece represents <strong>1/4</strong>?',
-      opts:['The eyebrow (thought)','The pupil (sight)','The teardrop (touch)','The curl beneath (taste)'],
-      ans:1,
-      exp:'The pupil of the Eye of Horus = 1/4. Together all six pieces sum to 63/64.' },
-    { cat:'FRACTIONS',
-      q:'What is <strong>1/2 + 1/8</strong>?',
-      opts:['2/10','1/4','3/8','5/8'],
-      ans:3,
-      exp:'1/2 = 4/8, so 4/8 + 1/8 = 5/8. Egyptians would write this as two separate unit fractions.' },
-    { cat:'FRACTIONS',
-      q:'How would an Egyptian scribe express <strong>3/4</strong> using unit fractions? (Each fraction must have numerator 1 and no fraction may repeat.)',
-      opts:['1/4 + 1/4 + 1/4','1/3 + 1/3 + 1/12','1/2 + 1/4','1/2 + 1/6'],
-      ans:2,
-      exp:'3/4 = 1/2 + 1/4. Check: 2/4 + 1/4 = 3/4 ✓. 1/4 + 1/4 + 1/4 repeats 1/4, which Egyptians did not allow.' },
-    { cat:'GEOMETRY',
-      q:'Pharaoh builds a pyramid: square base <strong>6 m</strong> on each side, height <strong>9 m</strong>. What is the volume? (V = ⅓ × s² × h)',
-      opts:['162 m³','108 m³','54 m³','324 m³'],
-      ans:1,
-      exp:'V = ⅓ × 6² × 9 = ⅓ × 36 × 9 = ⅓ × 324 = 108 m³.' },
-    { cat:'GEOMETRY',
-      q:'Egyptian rope-stretchers formed a 3-4-5 triangle to create right angles. What is <strong>3² + 4²</strong>?',
-      opts:['49','12','25','20'],
-      ans:2,
-      exp:'3² + 4² = 9 + 16 = 25 = 5². This is the Pythagorean theorem — the 3-4-5 triangle always makes a perfect right angle.' },
-    { cat:'GEOMETRY',
-      q:'A triangular temple carving has base <strong>14 m</strong> and height <strong>10 m</strong>. What is its area? (A = ½ × base × height)',
-      opts:['140 m²','70 m²','35 m²','28 m²'],
-      ans:1,
-      exp:'A = ½ × 14 × 10 = ½ × 140 = 70 m².' },
-    { cat:'ALGEBRA',
-      q:'Adapted from the Rhind Papyrus: <em>"A quantity and its quarter equals 20."</em> Solve: <strong>x + x/4 = 20</strong>',
-      opts:['x = 5','x = 15','x = 16','x = 24'],
-      ans:2,
-      exp:'5x/4 = 20 → x = 20 × 4/5 = 16. Check: 16 + 16/4 = 16 + 4 = 20 ✓' },
-    { cat:'ALGEBRA',
-      q:'The number of cats in a temple is 3 times the number of dogs. There are 18 cats. How many dogs? Solve: <strong>3x = 18</strong>',
-      opts:['3 dogs','54 dogs','21 dogs','6 dogs'],
-      ans:3,
-      exp:'3x = 18 → x = 18 ÷ 3 = 6 dogs. Check: 3 × 6 = 18 ✓' },
-    { cat:'ALGEBRA',
-      q:'Thoth has some scrolls. After Isis gives him 5 more, he has 17. How many did he start with? Solve: <strong>x + 5 = 17</strong>',
-      opts:['22','85','12','7'],
-      ans:2,
-      exp:'x = 17 − 5 = 12 scrolls. Check: 12 + 5 = 17 ✓' },
-    { cat:'PATTERNS',
-      q:'Complete the arithmetic sequence painted on the pyramid stones: <strong>4, 9, 14, 19, ___</strong>',
-      opts:['22','24','21','25'],
-      ans:1,
-      exp:'The common difference is 5. So 19 + 5 = 24.' },
-    { cat:'PATTERNS',
-      q:'Use Egyptian doubling to find <strong>6 × 8</strong>. Doubling 8: (1→8, 2→16, 4→32). Since 6 = 4 + 2, which values do you add?',
-      opts:['8 + 16 = 24','16 + 32 = 48','8 + 32 = 40','8 + 16 + 32 = 56'],
-      ans:1,
-      exp:'6 = 4 + 2, so add the row-4 value (32) and row-2 value (16): 32 + 16 = 48. Check: 6 × 8 = 48 ✓' },
-    { cat:'PATTERNS',
-      q:'In the geometric sequence <strong>2, 6, 18, 54, ___</strong> — what is the next term, and what is the common ratio?',
-      opts:['108, ratio = 2','162, ratio = 3','108, ratio = 3','72, ratio = 4'],
-      ans:1,
-      exp:'Each term is multiplied by 3 (common ratio = 3). So 54 × 3 = 162.' }
+// Each trial draws QUIZ_PER_LESSON questions from every lesson's pool. Most entries make up fresh
+// numbers each time, so a retake tests the method, not memory.
+const QUIZ_PER_LESSON = 3;
+
+const randInt = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+
+function shuffled(arr) {
+    const a = arr.slice();
+    for (let k = a.length - 1; k > 0; k--) {
+        const r = Math.floor(Math.random() * (k + 1));
+        [a[k], a[r]] = [a[r], a[k]];
+    }
+    return a;
+}
+
+const fmtNum = n => n.toLocaleString('en-US');
+const quizGlyphs = str => `<span style="font-size:1.6rem;color:var(--bright-gold);">${str}</span>`;
+
+// Text answers: the right one plus three wrong ones
+const textQ = (q, right, wrongs, exp) => ({ q, opts: [right, ...wrongs.slice(0, 3)], ans: 0, exp });
+
+// Number answers. List the likely mistakes first: any that are repeated, equal to the answer, below 2 or
+// not whole are dropped, and near misses fill the gaps
+function numQ(q, right, wrongs, exp, unit = '') {
+    const picks = [...wrongs, right + 1, right + 2, right + 3, right + 10]
+        .filter((n, i, all) => Number.isInteger(n) && n > 1 && n !== right && all.indexOf(n) === i);
+    return textQ(q, fmtNum(right) + unit, picks.map(n => fmtNum(n) + unit), exp);
+}
+
+const UNIT_SUMS = [
+    { of: '3/4',  right: '1/2 + 1/4',       wrongs: ['1/4 + 1/4 + 1/4', '1/2 + 1/6', '1/3 + 1/4'] },
+    { of: '2/3',  right: '1/2 + 1/6',       wrongs: ['1/3 + 1/3', '1/2 + 1/3', '1/4 + 1/6'] },
+    { of: '5/6',  right: '1/2 + 1/3',       wrongs: ['1/3 + 1/3 + 1/6', '1/2 + 1/6', '1/2 + 1/4'] },
+    { of: '7/8',  right: '1/2 + 1/4 + 1/8', wrongs: ['1/2 + 1/8 + 1/8 + 1/8', '1/2 + 1/4', '1/2 + 1/8'] },
+    { of: '5/8',  right: '1/2 + 1/8',       wrongs: ['1/4 + 1/4 + 1/8', '1/2 + 1/4', '1/3 + 1/5'] },
+    { of: '3/8',  right: '1/4 + 1/8',       wrongs: ['1/8 + 1/8 + 1/8', '1/2 + 1/8', '1/4 + 1/6'] },
+    { of: '7/12', right: '1/3 + 1/4',       wrongs: ['1/4 + 1/4 + 1/12', '1/2 + 1/6', '1/3 + 1/6'] },
 ];
 
+const SYMBOL_NAMES = [
+    { val: 1,       one: 'single stroke', many: 'strokes' },
+    { val: 10,      one: 'heel bone',     many: 'heel bones' },
+    { val: 100,     one: 'coiled rope',   many: 'coiled ropes' },
+    { val: 1000,    one: 'lotus flower',  many: 'lotus flowers' },
+    { val: 10000,   one: 'bent finger',   many: 'bent fingers' },
+    { val: 100000,  one: 'tadpole',       many: 'tadpoles' },
+    { val: 1000000, one: 'god Heh',       many: 'Hehs' },
+];
+
+const QUIZ_POOL = {
+    NUMBERS: [
+        () => {
+            const [a, b, c] = [randInt(1, 5), randInt(1, 5), randInt(1, 5)], n = a*100 + b*10 + c;
+            return numQ(`A scribe carves ${quizGlyphs(toHiero(n))}. What number is it?`,
+                n, [c*100 + b*10 + a, a*1000 + b*10 + c, a + b + c],
+                `Coiled ropes: ${a} × 100. Heel bones: ${b} × 10. Strokes: ${c} × 1. Together: ${a*100} + ${b*10} + ${c} = ${n}.`);
+        },
+        () => {
+            const s = SYMBOL_NAMES[randInt(1, 6)];
+            const others = shuffled(SYMBOL_NAMES.filter(o => o !== s && o.val > 1));
+            return numQ(`Which number does the ${s.one} ${quizGlyphs(toHiero(s.val))} stand for?`,
+                s.val, others.map(o => o.val),
+                `The ${s.one} stands for ${fmtNum(s.val)}. Each symbol in the system is worth 10 times the one before it.`);
+        },
+        () => {
+            const a = randInt(2, 9), b = randInt(2, 9), n = a*100 + b;
+            return numQ(`How many symbols does a scribe carve to write <strong>${n}</strong>?`,
+                a + b, [2, 3, a + b + 1, a + b + 10],
+                `Coiled ropes: ${a}. Strokes: ${b}. That makes ${a} + ${b} = ${a + b} symbols. There are no tens, so the scribe simply leaves them out — no zero needed!`);
+        },
+        () => {
+            const [b, c] = shuffled([1, 2, 3, 4, 5]), n = 1000 + b*10 + c;
+            const carve = v => quizGlyphs(toHiero(v));
+            return textQ(`How would an Egyptian scribe write <strong>${fmtNum(n)}</strong>?`,
+                carve(n), [carve(1000 + c*10 + b), carve(1000 + b*100 + c), carve(100 + b*10 + c)],
+                `${fmtNum(n)} = 1,000 + ${b*10} + ${c}. Lotus flowers: 1. Heel bones: ${b}. Strokes: ${c}. There are no hundreds, so no coiled ropes.`);
+        },
+        () => {
+            const [a, b, c] = shuffled([2, 3, 4, 5, 6, 7, 8, 9]), n = a*1000 + b*100 + c*10;
+            return numQ(`A scribe writes <strong>${fmtNum(n)}</strong>. How many coiled ropes ${quizGlyphs('𓍢')} does the number need?`,
+                b, [a, c, a*10 + b],
+                `A coiled rope is 100. ${fmtNum(n)} = ${fmtNum(a*1000)} + ${b*100} + ${c*10}, and ${b*100} is ${b} coiled ropes.`);
+        },
+        () => {
+            const i = randInt(0, 5), next = SYMBOL_NAMES[i + 1];
+            const name = s => 'One ' + s.one;
+            return textQ(`A scribe has carved ten ${SYMBOL_NAMES[i].many} ${quizGlyphs(toHiero(SYMBOL_NAMES[i].val))}. Which single symbol is worth the same?`,
+                name(next), shuffled(SYMBOL_NAMES.filter((s, j) => j !== i + 1 && j !== i)).map(name),
+                `10 × ${fmtNum(SYMBOL_NAMES[i].val)} = ${fmtNum(next.val)}, which is one ${next.one}. Swapping ten symbols for the next one up is how scribes carried.`);
+        },
+        () => {
+            const a = randInt(1, 4), c = randInt(1, 4), b = randInt(4, 9), d = randInt(10 - b, 9);
+            const m = a*10 + b, n = c*10 + d;
+            return numQ(`Two baskets are labelled ${quizGlyphs(toHiero(m))} and ${quizGlyphs(toHiero(n))}. How many figs are there altogether?`,
+                m + n, [m + n - 10, m + n + 10, m + n + 1],
+                `${m} + ${n} = ${m + n}. Together there are ${b + d} strokes, so a scribe swaps ten of them for one more heel bone.`);
+        },
+        () => textQ('Why could Egyptian scribes write numbers without a zero?',
+            'Each symbol has its own value, so unused ones are left out',
+            ['A blank stone was always carved to stand for zero', 'They never needed numbers such as 205 or 1,040', 'The order of the symbols shows where a zero goes'],
+            'A coiled rope means 100 wherever it stands. So 205 is just two ropes and five strokes, with nothing carved for the missing tens.'),
+    ],
+    FRACTIONS: [
+        () => {
+            const [p, ...rest] = shuffled(EOH), label = o => `${o.name} (${o.sense})`;
+            return textQ(`In the legend, the Eye of Horus was split into six unit fractions. Which piece represents <strong>1/${p.d}</strong>?`,
+                label(p), rest.map(label),
+                `In the legend, the piece for 1/${p.d} is the ${p.name.toLowerCase()} (${p.sense}). Together all six pieces sum to 63/64.`);
+        },
+        () => {
+            const [p, q] = rnd([[2, 4], [2, 8], [4, 8], [2, 16], [4, 16], [8, 16]]), k = q / p;
+            return textQ(`What is <strong>1/${p} + 1/${q}</strong>?`,
+                `${k + 1}/${q}`, [`2/${p + q}`, `1/${p + q}`, `${k - 1}/${q}`],
+                `1/${p} = ${k}/${q}, so ${k}/${q} + 1/${q} = ${k + 1}/${q}. Egyptians would write this as two separate unit fractions.`);
+        },
+        () => {
+            const u = rnd(UNIT_SUMS);
+            return textQ(`How could an Egyptian scribe express <strong>${u.of}</strong> as unit fractions? (Each fraction must have numerator 1 and no fraction may repeat.)`,
+                u.right, u.wrongs,
+                `${u.of} = ${u.right}. ${u.wrongs[0]} also adds up to ${u.of}, but it repeats a fraction, which Egyptians did not allow.`);
+        },
+        () => {
+            const q = rnd([4, 8, 16]), h = q / 2;
+            return textQ(`A baker uses <strong>1/2</strong> of a sack of grain for bread and <strong>1/${q}</strong> of it for cakes. How much of the sack is left?`,
+                `${h - 1}/${q}`, [`${h + 1}/${q}`, `1/${q + 2}`, `2/${q + 2}`],
+                `Used: ${h}/${q} + 1/${q} = ${h + 1}/${q}. A whole sack is ${q}/${q}, so ${q}/${q} − ${h + 1}/${q} = ${h - 1}/${q} is left.`);
+        },
+        () => {
+            const dens = shuffled([2, 3, 4, 5, 6, 8, 10, 12]).slice(0, 4).sort((x, y) => x - y);
+            const share = d => `1/${d} of a loaf`;
+            return textQ('Four workers are each offered a share of a loaf. Which share is the <strong>biggest</strong>?',
+                share(dens[0]), dens.slice(1).map(share),
+                `The smaller the bottom number, the fewer equal pieces the loaf is cut into, so the bigger each piece. 1/${dens[0]} is the biggest here.`);
+        },
+        () => {
+            const [a, b] = rnd([[2, 3], [3, 4], [2, 5], [3, 5], [5, 6]]), part = randInt(3, 9), n = part * b;
+            return numQ(`A temple has <strong>${n}</strong> loaves and gives <strong>${a}/${b}</strong> of them to the workers. How many loaves is that?`,
+                part * a, [part, n - b, n - part * a, n - a],
+                `First find 1/${b}: ${n} ÷ ${b} = ${part}. Then ${a}/${b} is ${a} × ${part} = ${part * a} loaves.`, ' loaves');
+        },
+        () => {
+            const k = randInt(3, 5), N = 2 ** k, dens = Array.from({ length: k }, (_, i) => 2 ** (i + 1));
+            return textQ(`Thoth has found these pieces of the Eye: <strong>${dens.map(d => '1/' + d).join(' + ')}</strong>. How much of the Eye is that?`,
+                `${N - 1}/${N}`, ['1 whole eye', `${N/2 - 1}/${N/2}`, `${k}/${N}`],
+                `Counting in pieces of 1/${N}: ${dens.map(d => N / d).join(' + ')} = ${N - 1}, so the sum is ${N - 1}/${N}. It is always one last piece short of a whole.`);
+        },
+        () => textQ('Egyptians wrote almost every fraction as a sum of unit fractions. Which of these had its <strong>own special symbol</strong>?',
+            '2/3', ['3/5', '5/8', '7/8'],
+            '2/3 was the big exception. Scribes built the others from unit fractions, such as 5/8 = 1/2 + 1/8.'),
+    ],
+    GEOMETRY: [
+        () => {
+            const s = randInt(4, 12), h = 3 * randInt(2, 5), box = s * s * h;
+            return numQ(`Pharaoh builds a pyramid: square base <strong>${s} m</strong> on each side, height <strong>${h} m</strong>. What is the volume? (V = ⅓ × s² × h)`,
+                box / 3, [box, box / 2, s * h],
+                `V = ⅓ × ${s}² × ${h} = ⅓ × ${s * s} × ${h} = ⅓ × ${fmtNum(box)} = ${fmtNum(box / 3)} m³.`, ' m³');
+        },
+        () => {
+            const k = randInt(1, 5), [a, b, c] = [3*k, 4*k, 5*k];
+            return numQ(`A rope-stretcher makes a right angle with sides of <strong>${a}</strong> and <strong>${b}</strong> cubits. How long is the longest side? (a² + b² = c²)`,
+                c, [a + b, 6*k, b + 1, c + 2],
+                `${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}, and ${c} × ${c} = ${c*c}. So the longest side is ${c} cubits` + (k === 1 ? '.' : ` — a 3-4-5 triangle made ${k} times bigger.`), ' cubits');
+        },
+        () => {
+            const b = 2 * randInt(3, 10), h = randInt(5, 15);
+            return numQ(`A triangular temple carving has base <strong>${b} m</strong> and height <strong>${h} m</strong>. What is its area? (A = ½ × base × height)`,
+                b * h / 2, [b * h, b + h, b * h / 4, b * h * 2],
+                `A = ½ × ${b} × ${h} = ½ × ${b * h} = ${b * h / 2} m².`, ' m²');
+        },
+        () => {
+            const s = randInt(5, 15);
+            return numQ(`A shrine has a square floor <strong>${s} m</strong> on each side. What is the <strong>area</strong> of the floor?`,
+                s * s, [4 * s, 2 * s, 2 * s * s],
+                `Area = side × side = ${s} × ${s} = ${s * s} m². (${s} × 4 = ${4 * s} m would be the distance around the edge.)`, ' m²');
+        },
+        () => {
+            const s = 10 * randInt(3, 12);
+            return numQ(`A guard walks once around the edge of a pyramid with a square base <strong>${s} m</strong> on each side. How far does the guard walk?`,
+                4 * s, [2 * s, 3 * s, s * s],
+                `A square has four equal sides, so the distance around it is 4 × ${s} = ${4 * s} m.`, ' m');
+        },
+        () => {
+            const seked = randInt(3, 6), m = randInt(2, 5), base = 2 * m * seked, h = 7 * m;
+            return numQ(`A pyramid has a base of <strong>${base} cubits</strong> and a height of <strong>${h} cubits</strong>. What is its seked? (seked = 7 × half the base ÷ height)`,
+                seked, [2 * seked, 7, seked + 2, seked + 1],
+                `Half the base is ${base / 2}. 7 × ${base / 2} ÷ ${h} = ${7 * base / 2} ÷ ${h} = ${seked} palms for every cubit of height.`, ' palms');
+        },
+        () => {
+            const [w, ...rest] = shuffled([3, 4, 5, 6, 7, 8, 9]).slice(0, 4).sort((x, y) => y - x);
+            const label = n => `Seked of ${n} palms`;
+            return textQ('Four pyramids have different sekeds. Which one has the <strong>gentlest</strong> slope?',
+                label(w), rest.map(label),
+                `The seked is how far you go sideways for each cubit you climb. A bigger seked means a gentler slope, so ${w} palms is the gentlest.`);
+        },
+        () => {
+            const v = 10 * randInt(3, 15), box = 3 * v;
+            return numQ(`A box holds <strong>${box} m³</strong> of sand. A pyramid has the same base and the same height as the box. What is the pyramid's volume?`,
+                v, [box / 2, box, 2 * v],
+                `A pyramid is exactly one third of the box around it: ${box} ÷ 3 = ${v} m³.`, ' m³');
+        },
+    ],
+    ALGEBRA: [
+        () => {
+            const [n, word] = rnd([[2, 'half'], [3, 'third'], [4, 'quarter'], [5, 'fifth']]), k = randInt(2, 8), x = n * k, total = x + k;
+            return numQ(`Adapted from the Rhind Papyrus: <em>"A quantity and its ${word} equals ${total}."</em> Solve: <strong>x + x/${n} = ${total}</strong>`,
+                x, [k, total - n, total + k, x + n],
+                `${n + 1}x/${n} = ${total} → x = ${total} × ${n}/${n + 1} = ${x}. Check: ${x} + ${x}/${n} = ${x} + ${k} = ${total} ✓`, '');
+        },
+        () => {
+            const a = randInt(3, 6), x = randInt(3, 12), cats = a * x;
+            return numQ(`The number of cats in a temple is ${a} times the number of dogs. There are ${cats} cats. How many dogs? Solve: <strong>${a}x = ${cats}</strong>`,
+                x, [a, cats * a, cats - a, cats + a],
+                `${a}x = ${cats} → x = ${cats} ÷ ${a} = ${x} dogs. Check: ${a} × ${x} = ${cats} ✓`, ' dogs');
+        },
+        () => {
+            const x = randInt(6, 20), a = randInt(3, 9), total = x + a;
+            return numQ(`Thoth has some scrolls. After Isis gives him ${a} more, he has ${total}. How many did he start with? Solve: <strong>x + ${a} = ${total}</strong>`,
+                x, [total + a, total * a, total, x - 1],
+                `x = ${total} − ${a} = ${x} scrolls. Check: ${x} + ${a} = ${total} ✓`, ' scrolls');
+        },
+        () => {
+            const a = randInt(4, 12), left = randInt(5, 20), x = a + left;
+            return numQ(`A farmer sends ${a} sacks of grain to the temple and has ${left} left. How many did she start with? Solve: <strong>x − ${a} = ${left}</strong>`,
+                x, [Math.abs(left - a), left, a * left],
+                `Add ${a} to both sides: x = ${left} + ${a} = ${x} sacks. Check: ${x} − ${a} = ${left} ✓`, ' sacks');
+        },
+        () => {
+            const a = randInt(3, 8), each = randInt(9, 15), x = a * each;
+            return numQ(`A priest shares an offering equally among ${a} temples. Each temple gets ${each} loaves. How many loaves were there? Solve: <strong>x ÷ ${a} = ${each}</strong>`,
+                x, [each + a, each - a, x - a],
+                `Multiply both sides by ${a}: x = ${each} × ${a} = ${x} loaves. Check: ${x} ÷ ${a} = ${each} ✓`, ' loaves');
+        },
+        () => {
+            const a = randInt(2, 6), x = randInt(3, 10), c = randInt(2, 9), total = a * x + c;
+            return numQ(`"${a} times a number, plus ${c}, equals ${total}." Solve: <strong>${a}x + ${c} = ${total}</strong>`,
+                x, [a * x, x + c, x + 1, x - 1],
+                `Subtract ${c}: ${a}x = ${a * x}. Divide by ${a}: x = ${x}. Check: ${a} × ${x} + ${c} = ${total} ✓`);
+        },
+        () => {
+            const a = randInt(3, 9), left = randInt(10, 20);
+            return textQ(`A scribe has some reed pens. She breaks ${a} of them and has ${left} left. Which equation finds how many she started with?`,
+                `x − ${a} = ${left}`, [`x + ${a} = ${left}`, `${a}x = ${left}`, `${a} − x = ${left}`],
+                `Start with x pens, take away ${a}, and ${left} are left: x − ${a} = ${left}. So x = ${left + a}.`);
+        },
+        () => textQ('Egyptian scribes called the unknown number in a problem <strong>"aha"</strong>. What does the word mean?',
+            'Heap', ['River', 'Secret', 'Balance'],
+            '"Aha" means heap, like a pile of grain whose amount you must work out. Today we usually write x instead.'),
+    ],
+    PATTERNS: [
+        () => {
+            const a = randInt(2, 9), d = randInt(3, 9), t = [0, 1, 2, 3].map(i => a + i*d), next = a + 4*d;
+            return numQ(`Complete the arithmetic sequence painted on the pyramid stones: <strong>${t.join(', ')}, ___</strong>`,
+                next, [next - 2, next + 1, next - 3],
+                `The common difference is ${d}. So ${t[3]} + ${d} = ${next}.`);
+        },
+        () => {
+            const b = randInt(6, 15), pairs = shuffled([[1, 2], [1, 4], [2, 4], [1, 8], [2, 8], [4, 8]]);
+            const [lo, hi] = pairs[0], m = lo + hi, sum = ([p, q]) => `${p*b} + ${q*b} = ${(p + q)*b}`;
+            return textQ(`Use Egyptian doubling to find <strong>${m} × ${b}</strong>. Doubling ${b}: (1→${b}, 2→${2*b}, 4→${4*b}, 8→${8*b}). Which values do you add?`,
+                sum(pairs[0]), pairs.slice(1).map(sum),
+                `${m} = ${hi} + ${lo}, so add the row-${hi} value (${hi*b}) and the row-${lo} value (${lo*b}): ${hi*b} + ${lo*b} = ${m*b}. Check: ${m} × ${b} = ${m*b} ✓`);
+        },
+        () => {
+            const a = randInt(1, 5), r = randInt(2, 4), t = [0, 1, 2, 3].map(i => a * r**i), last = t[3];
+            return textQ(`In the geometric sequence <strong>${t.join(', ')}, ___</strong> — what is the next term, and what is the common ratio?`,
+                `${fmtNum(last*r)}, ratio = ${r}`,
+                [`${fmtNum(last*(r + 1))}, ratio = ${r + 1}`, `${fmtNum(2*last - t[2])}, ratio = ${r}`, `${fmtNum(last*r + r)}, ratio = ${r}`],
+                `Each term is multiplied by ${r} (common ratio = ${r}). So ${last} × ${r} = ${fmtNum(last*r)}.`);
+        },
+        () => {
+            const a = randInt(1, 12), d = randInt(3, 12), t = [0, 1, 2, 3].map(i => a + i*d);
+            return numQ(`What is the <strong>common difference</strong> of this sequence? <strong>${t.join(', ')}, …</strong>`,
+                d, [2 * d, a + d, d + 1, d - 1],
+                `Subtract any term from the next one: ${t[1]} − ${t[0]} = ${d}, and ${t[2]} − ${t[1]} = ${d}. The same number is added every time.`);
+        },
+        () => {
+            const a = randInt(3, 9), d = randInt(2, 6), n = randInt(5, 8), v = a + (n - 1)*d;
+            return numQ(`The 1st step of Pharaoh's staircase uses <strong>${a}</strong> blocks. Each step after that uses <strong>${d} more</strong> than the one before. How many blocks does the <strong>${n}th</strong> step use?`,
+                v, [a + n*d, n * d, a * n],
+                `From the 1st step to the ${n}th you add ${d} a total of ${n - 1} times: ${a} + ${n - 1} × ${d} = ${v} blocks.`, ' blocks');
+        },
+        () => {
+            const sets = shuffled([[4, 2, 1], [8, 2, 1], [8, 4, 1], [8, 4, 2], [4, 1], [8, 1], [8, 2]]), sum = r => r.reduce((x, y) => x + y, 0);
+            const m = sum(sets[0]), label = r => r.join(' + ');
+            return textQ(`To multiply by <strong>${m}</strong> with Egyptian doubling, which rows of the table do you add?`,
+                label(sets[0]), sets.slice(1).map(label),
+                `${m} = ${label(sets[0])}, so add those rows. Every whole number can be split into doubling numbers (1, 2, 4, 8, …) in exactly one way.`);
+        },
+        () => {
+            const k = randInt(3, 7);
+            return numQ(`Inspired by the Rhind Papyrus: there are <strong>${k}</strong> houses. Each house has <strong>${k}</strong> cats. Each cat catches <strong>${k}</strong> mice. How many mice are caught?`,
+                k ** 3, [3 * k, k * k, k ** 3 + k],
+                `Cats: ${k} × ${k} = ${k*k}. Mice: ${k*k} × ${k} = ${k ** 3}. Each step multiplies by ${k}, so this is a geometric sequence.`, ' mice');
+        },
+        () => {
+            const a = randInt(2, 12), d = randInt(3, 9), t = i => a + i*d;
+            return numQ(`One number has worn off this arithmetic sequence: <strong>${t(0)}, ${t(1)}, ___, ${t(3)}, ${t(4)}</strong>. What was it?`,
+                t(2), [t(2) + 1, t(2) - 1, t(2) + 2],
+                `The common difference is ${t(1)} − ${t(0)} = ${d}. So the missing number is ${t(1)} + ${d} = ${t(2)}, and ${t(2)} + ${d} = ${t(3)} ✓`);
+        },
+    ],
+};
+
 /* ============================================================ QUIZ LOGIC */
-let qIdx = 0, qScore = 0, qAnswered = [];
+let quiz = [], qIdx = 0, qScore = 0, qAnswered = [];
+let quizLastDrawn = new Set();   // makers used in the previous trial, so a retake asks different ones
+
+function drawQuiz() {
+    const drawn = Object.entries(QUIZ_POOL).flatMap(([cat, makers]) =>
+        shuffled(makers.filter(m => !quizLastDrawn.has(m))).slice(0, QUIZ_PER_LESSON).map(make => ({ cat, make })));
+    quizLastDrawn = new Set(drawn.map(d => d.make));
+    return drawn.map(({ cat, make }) => ({ cat, ...make() }));
+}
 
 function initQuiz() {
+    quiz = drawQuiz();
     qIdx = 0; qScore = 0;
-    qAnswered = new Array(QQ.length).fill(null);
+    qAnswered = new Array(quiz.length).fill(null);
 
     const bar = document.getElementById('qprogress');
     bar.innerHTML = '';
-    QQ.forEach((_,i) => {
+    quiz.forEach((_,i) => {
         const d = document.createElement('div');
         d.className = 'qdot' + (i===0?' current':'');
         d.id = 'dot'+i;
@@ -2348,8 +2582,8 @@ function initQuiz() {
 }
 
 function renderQ(i) {
-    const q = QQ[i];
-    document.getElementById('qnum').textContent = `QUESTION ${i+1} OF ${QQ.length}`;
+    const q = quiz[i];
+    document.getElementById('qnum').textContent = `QUESTION ${i+1} OF ${quiz.length}`;
     document.getElementById('qcat').textContent = q.cat;
     document.getElementById('qtext').innerHTML  = q.q;
     document.getElementById('qfb').className    = 'q-fb';
@@ -2359,12 +2593,7 @@ function renderQ(i) {
     wrap.innerHTML = '';
     const ltrs = ['A','B','C','D'];
     // Shuffle so the right answer isn't always in the same spot; dataset.idx keeps the original index
-    const order = q.opts.map((_, j) => j);
-    for (let k = order.length - 1; k > 0; k--) {
-        const r = Math.floor(Math.random() * (k + 1));
-        [order[k], order[r]] = [order[r], order[k]];
-    }
-    order.forEach((j, pos) => {
+    shuffled(q.opts.map((_, j) => j)).forEach((j, pos) => {
         const btn = document.createElement('button');
         btn.className = 'q-opt';
         btn.dataset.idx = j;
@@ -2375,7 +2604,7 @@ function renderQ(i) {
 }
 
 function selectQ(sel, btn) {
-    const q    = QQ[qIdx];
+    const q    = quiz[qIdx];
     const opts = document.querySelectorAll('.q-opt');
     opts.forEach(b => b.disabled = true);
 
@@ -2401,13 +2630,13 @@ function selectQ(sel, btn) {
     dot.classList.add(ok ? 'q-ok' : 'q-no');
 
     const nxt = document.getElementById('qnext');
-    nxt.textContent = qIdx < QQ.length-1 ? 'NEXT QUESTION →' : 'SEE MY RESULTS →';
+    nxt.textContent = qIdx < quiz.length-1 ? 'NEXT QUESTION →' : 'SEE MY RESULTS →';
     nxt.classList.add('show');
 }
 
 function nextQ() {
     qIdx++;
-    if (qIdx >= QQ.length) { showResults(); return; }
+    if (qIdx >= quiz.length) { showResults(); return; }
     document.getElementById('dot'+qIdx).classList.add('current');
     renderQ(qIdx);
 }
@@ -2416,10 +2645,10 @@ function showResults() {
     document.getElementById('qbox').style.display = 'none';
     const res = document.getElementById('qresults');
     res.classList.add('show');
-    document.getElementById('qscore').textContent = qScore + '/' + QQ.length;
+    document.getElementById('qscore').textContent = qScore + '/' + quiz.length;
 
     let rank, desc;
-    const pct = qScore / QQ.length;
+    const pct = qScore / quiz.length;
     if (pct <= .25) {
         rank = 'Apprentice Scribe';
         desc = 'Your journey through the Temple of Numbers is just beginning. The scribes of Egypt studied for years — keep practicing, and the wisdom of Thoth will grow within you.';
@@ -2438,8 +2667,6 @@ function showResults() {
     document.getElementById('qdesc').textContent  = desc;
 }
 
-// Start quiz when section first loads
-initQuiz();
 
 /* ============================================================ NUMERAL CONVERTER */
 const HIERO = [
@@ -3297,6 +3524,9 @@ const SOLUTIONS = {
 
 // Restore saved answers last: replaying them calls check(), which needs SOLUTIONS
 loadProgress();
+
+// Draw the first Grand Quiz here, once the symbol and Eye of Horus data it uses exist
+initQuiz();
 
 // Open the lesson named in the URL (e.g. a teacher's link to …#geometry)
 if (location.hash.length > 1 && location.hash !== '#intro') show(location.hash.slice(1), { push: false });
