@@ -846,6 +846,34 @@
         }
         .hq-skip-btn:hover { border-color: var(--gold); color: var(--gold); }
 
+        /* 60-second round: one pyramid course per right answer, two for a swift one */
+        .hq-pyramid {
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: 1px;
+            height: 98px;
+            margin: 0 auto;
+            max-width: 260px;
+            border-bottom: 2px solid var(--dark-gold);
+        }
+        .hq-course {
+            height: 7px;
+            background: linear-gradient(90deg, var(--bright-gold), var(--gold) 45%, var(--dark-gold));
+            animation: hqLay .25s ease-out;
+        }
+        .hq-course.hq-cap { background: var(--bright-gold); box-shadow: 0 0 12px var(--bright-gold); }
+        @keyframes hqLay { from { transform: translateY(-14px); opacity: 0; } }
+        .hq-built { text-align: center; color: var(--sand); font-size: .95rem; margin-top: .4rem; }
+        .hq-time-low { color: #ffaaaa; }
+        .hq-round-row { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+        #hqCard [hidden] { display: none; }
+        @media (max-width: 600px) {
+            /* keep the clock, pyramid and number together above a phone keyboard */
+            .hq-pyramid { height: 62px; max-width: 200px; }
+            .hq-course  { height: 4px; }
+        }
+
         /* ===== EGYPTIAN MULTIPLICATION TRAINER ===== */
         .emt-problem {
             font-family: 'Cinzel', 'Noto Sans Egyptian Hieroglyphs', serif;
@@ -1309,24 +1337,38 @@
         </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="hqCard">
         <h3 class="card-title">⚡ Hieroglyph Speed Quiz</h3>
         <p>A hieroglyphic number will appear. Type what it equals in our modern digits and press <em>Enter</em> (or Check). How long can you keep your streak alive?</p>
+        <p>Feeling quick? Try the <strong>60-second round</strong>: every right answer lays one layer of a pyramid, and a swift one lays two. Mistakes and skips cost you a moment on the clock.</p>
 
         <div style="margin-top:1.4rem;">
-            <div class="hq-scorebar">
+            <div class="hq-scorebar" id="hqScorebar">
+                <div class="hq-score-item" id="hqTimeItem" hidden>
+                    <div class="hq-score-num" id="hqTime" role="timer">60</div>
+                    <div class="hq-score-lbl">SECONDS</div>
+                </div>
+                <div class="hq-score-item" id="hqLayersItem" hidden>
+                    <div class="hq-score-num" id="hqLayers">0</div>
+                    <div class="hq-score-lbl">LAYERS</div>
+                </div>
                 <div class="hq-score-item">
                     <div class="hq-score-num" id="hqStreak">0</div>
                     <div class="hq-score-lbl">STREAK</div>
                 </div>
-                <div class="hq-score-item">
+                <div class="hq-score-item" id="hqCorrectItem">
                     <div class="hq-score-num" id="hqCorrect">0</div>
                     <div class="hq-score-lbl">CORRECT</div>
                 </div>
-                <div class="hq-score-item">
+                <div class="hq-score-item" id="hqTotalItem">
                     <div class="hq-score-num" id="hqTotal">0</div>
                     <div class="hq-score-lbl">TOTAL</div>
                 </div>
+            </div>
+
+            <div id="hqBuild" hidden>
+                <div class="hq-pyramid" id="hqPyramid" aria-hidden="true"></div>
+                <div class="hq-built" id="hqBuilt"></div>
             </div>
 
             <div class="hq-display" id="hqDisplay">𓆼𓆼𓍢𓎆𓎆𓎆𓏤𓏤𓏤𓏤𓏤</div>
@@ -1339,6 +1381,10 @@
                 <button class="hq-skip-btn" onclick="skipHQ()">Skip →</button>
             </div>
             <div class="hq-fb" id="hqFb" role="status"></div>
+            <div class="hq-round-row">
+                <button class="conv-btn" id="hqRoundBtn" onclick="hqStartRound()">⏳ Start 60-second round</button>
+                <button class="hq-skip-btn" id="hqLeaveBtn" onclick="hqLeaveRound()" hidden>Back to untimed</button>
+            </div>
         </div>
     </div>
 
@@ -2132,6 +2178,7 @@ function show(name, { push = true } = {}) {
     // Keep the active tab visible in the scrollable mobile nav
     const row = navBtn.parentElement;
     row.scrollTo({ left: navBtn.offsetLeft - (row.clientWidth - navBtn.offsetWidth) / 2, behavior: scrollBehavior() });
+    if (name !== 'numbers' && hqRound) hqLeaveRound();
     if (name === 'numbers' && !hqBooted) { hqBooted = true; hqGenerate(); }
 }
 
@@ -2440,8 +2487,15 @@ function randomNum() {
 /* ============================================================ HIEROGLYPH QUIZ */
 let hqAnswer = 0, hqStreakCount = 0, hqCorrectCount = 0, hqTotalCount = 0;
 let hqLocked = false;
+let hqNextTimer = 0;    // pending "deal the next number"
 
-function hqGenerate(focusInput) {
+function hqShowCounts() {
+    document.getElementById('hqStreak').textContent  = hqStreakCount;
+    document.getElementById('hqCorrect').textContent = hqCorrectCount;
+    document.getElementById('hqTotal').textContent   = hqTotalCount;
+}
+
+function hqGenerate(focusInput, keepFeedback) {
     // Weighted distribution: more small numbers, occasionally large
     const tier = Math.random();
     let n;
@@ -2452,9 +2506,12 @@ function hqGenerate(focusInput) {
     hqAnswer = n;
     document.getElementById('hqDisplay').textContent = toHiero(n);
     document.getElementById('hqInput').value = '';
-    document.getElementById('hqFb').textContent = '';
-    document.getElementById('hqFb').className = 'hq-fb';
+    if (!keepFeedback) {
+        document.getElementById('hqFb').textContent = '';
+        document.getElementById('hqFb').className = 'hq-fb';
+    }
     hqLocked = false;
+    hqDealtAt = performance.now();
     // Only refocus once the student is playing; focusing on first view scrolls past the lesson and pops the mobile keyboard
     if (focusInput) document.getElementById('hqInput').focus({ preventScroll: true });
 }
@@ -2471,6 +2528,16 @@ function submitHQ() {
     if (guess === hqAnswer) {
         hqStreakCount++;
         hqCorrectCount++;
+        if (hqRound) {
+            // No pause after a right answer: the message stays up while the next number is dealt
+            const swift = hqIsSwift();
+            hqLayLayers(swift ? 2 : 1);
+            fb.textContent = '✓  ' + hqAnswer.toLocaleString() + (swift ? ' — swift as a falcon! Two layers.' : ' — correct! One layer.');
+            fb.className = 'hq-fb hq-ok';
+            hqShowCounts();
+            hqGenerate(true, true);
+            return;
+        }
         fb.textContent = '✓  Correct! The number was ' + hqAnswer.toLocaleString();
         fb.className = 'hq-fb hq-ok';
     } else {
@@ -2479,11 +2546,8 @@ function submitHQ() {
         fb.className = 'hq-fb hq-no';
     }
 
-    document.getElementById('hqStreak').textContent  = hqStreakCount;
-    document.getElementById('hqCorrect').textContent = hqCorrectCount;
-    document.getElementById('hqTotal').textContent   = hqTotalCount;
-
-    setTimeout(() => hqGenerate(true), 1600);
+    hqShowCounts();
+    hqNextTimer = setTimeout(() => hqGenerate(true), 1600);
 }
 
 function skipHQ() {
@@ -2493,10 +2557,110 @@ function skipHQ() {
     const fb = document.getElementById('hqFb');
     fb.textContent = '⟶  Skipped — the answer was ' + hqAnswer.toLocaleString();
     fb.className = 'hq-fb hq-no';
-    document.getElementById('hqTotal').textContent  = hqTotalCount;
-    document.getElementById('hqStreak').textContent = hqStreakCount;
+    hqShowCounts();
     hqLocked = true;
-    setTimeout(() => hqGenerate(true), 1400);
+    hqNextTimer = setTimeout(() => hqGenerate(true), 1400);
+}
+
+/* ---- 60-second round ---- */
+const HQ_ROUND_MS = 60000, HQ_PYRAMID_LAYERS = 12, HQ_BEST_KEY = 'egypt-math-speed-best';
+let hqRound = null;     // null when untimed; otherwise { layers, endsAt, tick, untimed }
+let hqDealtAt = 0;
+
+// Numbers with more symbols take longer to count, so they get longer to be "swift"
+function hqIsSwift() {
+    const symbols = String(hqAnswer).split('').reduce((sum, d) => sum + Number(d), 0);
+    return performance.now() - hqDealtAt <= 2500 + 300 * symbols;
+}
+
+function hqBest() {
+    try { return parseInt(localStorage.getItem(HQ_BEST_KEY), 10) || 0; } catch(e) { return 0; }
+}
+
+const hqPlural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+
+function hqShowBuilt() {
+    const done = Math.floor(hqRound.layers / HQ_PYRAMID_LAYERS), best = hqBest();
+    document.getElementById('hqLayers').textContent = hqRound.layers;
+    document.getElementById('hqBuilt').textContent =
+        [done ? 'Finished: ' + hqPlural(done, 'pyramid') : '', best ? 'Your best: ' + hqPlural(best, 'layer') : '']
+            .filter(Boolean).join(' · ') || 'Lay ' + HQ_PYRAMID_LAYERS + ' layers to finish a pyramid';
+}
+
+function hqLayLayers(count) {
+    const pyr = document.getElementById('hqPyramid');
+    for (let i = 0; i < count; i++) {
+        // A finished pyramid stays on show until the next layer starts a new one
+        const row = hqRound.layers % HQ_PYRAMID_LAYERS;
+        if (row === 0) pyr.innerHTML = '';
+        const layer = document.createElement('div');
+        layer.className = 'hq-course' + (row === HQ_PYRAMID_LAYERS - 1 ? ' hq-cap' : '');
+        layer.style.width = (HQ_PYRAMID_LAYERS - row) / HQ_PYRAMID_LAYERS * 100 + '%';
+        pyr.appendChild(layer);
+        hqRound.layers++;
+    }
+    hqShowBuilt();
+}
+
+function hqSetRoundView(on) {
+    ['hqTimeItem', 'hqLayersItem', 'hqBuild', 'hqLeaveBtn'].forEach(id => { document.getElementById(id).hidden = !on; });
+    ['hqCorrectItem', 'hqTotalItem'].forEach(id => { document.getElementById(id).hidden = on; });
+    document.getElementById('hqInput').readOnly = false;
+    document.getElementById('hqRoundBtn').textContent = on ? '⏳ Restart round' : '⏳ Start 60-second round';
+}
+
+function hqStartRound() {
+    clearTimeout(hqNextTimer);
+    if (hqRound) clearInterval(hqRound.tick);
+    // Set the untimed scores aside so a round doesn't wipe a streak
+    const untimed = hqRound ? hqRound.untimed : [hqStreakCount, hqCorrectCount, hqTotalCount];
+    hqRound = { layers: 0, endsAt: performance.now() + HQ_ROUND_MS, tick: setInterval(hqTick, 200), untimed };
+    hqStreakCount = hqCorrectCount = hqTotalCount = 0;
+    document.getElementById('hqPyramid').innerHTML = '';
+    hqSetRoundView(true);
+    hqShowCounts();
+    hqShowBuilt();
+    hqTick();
+    hqGenerate(true);
+    if (window.innerWidth <= 600) {
+        const top = document.getElementById('hqScorebar').getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: top - document.getElementById('mainNav').offsetHeight - 12, behavior: scrollBehavior() });
+    }
+}
+
+function hqTick() {
+    const left = Math.max(0, Math.ceil((hqRound.endsAt - performance.now()) / 1000));
+    const el = document.getElementById('hqTime');
+    el.textContent = left;
+    el.classList.toggle('hq-time-low', left <= 10);
+    if (left === 0) hqEndRound();
+}
+
+function hqEndRound() {
+    clearInterval(hqRound.tick);
+    clearTimeout(hqNextTimer);
+    hqLocked = true;
+    // Read-only, not disabled, so keyboard focus isn't lost and a last-second Enter does nothing
+    document.getElementById('hqInput').readOnly = true;
+    const { layers } = hqRound, best = hqBest(), isBest = layers > best;
+    if (isBest) { try { localStorage.setItem(HQ_BEST_KEY, layers); } catch(e) {} }
+    hqShowBuilt();
+    const fb = document.getElementById('hqFb');
+    fb.textContent = "⏳  Time! You read " + hqPlural(hqCorrectCount, 'number') + ' and laid ' + hqPlural(layers, 'layer') + '. ' +
+        (isBest ? (best ? 'A new best!' : 'That is your first score to beat!')
+                : layers ? 'Your best is ' + best + '. Try again?' : 'Warm up untimed, then try again!');
+    fb.className = 'hq-fb hq-ok';
+    document.getElementById('hqRoundBtn').textContent = '⏳ Play again';
+}
+
+function hqLeaveRound() {
+    clearInterval(hqRound.tick);
+    clearTimeout(hqNextTimer);
+    [hqStreakCount, hqCorrectCount, hqTotalCount] = hqRound.untimed;
+    hqRound = null;
+    hqSetRoundView(false);
+    hqShowCounts();
+    hqGenerate();
 }
 
 
