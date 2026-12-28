@@ -38,7 +38,7 @@ Temple of Numbers is a **single-page, no-build** educational website that teache
 
 - **Hieroglyph Number Converter** — type any number up to 9,999,999 and see it written in Egyptian hieroglyphs (try 1,000,000 to meet the god Heh 𓁨)
 - **Eye of Horus Fraction Explorer** — tap the six pieces of the Eye (1/2 … 1/64) to fill a bar toward one whole eye, with the working shown over 64ths; all six reach only 63/64 until Thoth supplies the last piece. *Challenge Me* asks for an exact fraction like 13/32
-- **Hieroglyph Speed Quiz** — read hieroglyphs, type the Arabic numeral; builds a streak counter
+- **Hieroglyph Speed Quiz** — read hieroglyphs, type the Arabic numeral; builds a streak counter. The optional *60-second round* lays a pyramid layer for each right answer (two for a swift one) and remembers your best
 - **Interactive Pyramid Builder** — drag sliders for base and height; canvas redraws live with area, volume, slant height, and seked
 - **Egyptian Multiplication Trainer** — build the doubling table, tap the rows that sum to the multiplier, and read off the answer; tracks solved count and streak
 - **15 practice problems** (3 per lesson) with instant feedback and "☥ Show me how →" step-by-step solutions
